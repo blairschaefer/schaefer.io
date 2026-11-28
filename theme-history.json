@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-16",
-    "palette": "linen",
-    "font": "playfair-source",
-    "reasoning": "After midnight's darkness, linen provides a light, warm contrast paired with elegant serifs for Sunday."
-  },
-  {
     "date": "2026-08-17",
     "palette": "charcoal",
     "font": "system",
@@ -598,5 +592,11 @@
     "palette": "linen",
     "font": "ibm-plex",
     "reasoning": "Light palette to break from recent dark themes, paired with a clean technical font for Friday clarity."
+  },
+  {
+    "date": "2026-11-28",
+    "palette": "slate-cool",
+    "font": "inter",
+    "reasoning": "A cool-toned palette balances recent warm and dark themes, paired with a clean sans-serif for Saturday clarity."
   }
 ]

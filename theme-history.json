@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-17",
-    "palette": "charcoal",
-    "font": "system",
-    "reasoning": "After a light linen palette yesterday, charcoal provides dark contrast with clean system font for Monday minimalism."
-  },
-  {
     "date": "2026-08-18",
     "palette": "slate-cool",
     "font": "ibm-plex",
@@ -598,5 +592,11 @@
     "palette": "slate-cool",
     "font": "inter",
     "reasoning": "A cool-toned palette balances recent warm and dark themes, paired with a clean sans-serif for Saturday clarity."
+  },
+  {
+    "date": "2026-11-29",
+    "palette": "warm-paper",
+    "font": "fraunces-inter",
+    "reasoning": "Warm, light palette with elegant serif pairing for a cozy Sunday after several cool/dark days."
   }
 ]

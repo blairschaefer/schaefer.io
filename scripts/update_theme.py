@@ -49,6 +49,11 @@ def build_prompt(theme_data: dict, history: list[dict]) -> str:
     palette_names = [p["name"] for p in theme_data["palettes"]]
     font_names = [f["name"] for f in theme_data["fonts"]]
 
+    # Scale the no-repeat windows to the size of the option lists, so the rules
+    # can always be satisfied (e.g. 6 palettes -> avoid the last 3, 3 fonts -> last 1).
+    palette_lookback = max(1, min(HISTORY_LOOKBACK, len(palette_names) // 2))
+    font_lookback = max(1, min(2, len(font_names) - 1))
+
     recent = history[-HISTORY_LOOKBACK:] if history else []
     recent_lines = (
         "\n".join(
@@ -71,8 +76,8 @@ Recent selections (most recent last):
 {recent_lines}
 
 Pick ONE palette and ONE font for today. Rules:
-- Do NOT pick the same palette as any of the last {HISTORY_LOOKBACK} days.
-- Do NOT pick the same font as the last 2 days.
+- Do NOT pick the same palette as any of the last {palette_lookback} days.
+- Do NOT pick the same font as any of the last {font_lookback} days.
 - Vary the mood: don't pick three dark palettes in a row, alternate light/dark when reasonable.
 - Aim for combinations that feel coherent (e.g., serif fonts pair well with warm paper-like palettes).
 

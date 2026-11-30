@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" fill="#5d8aa8"/>
-<text x="32" y="44" font-family="Georgia, serif" font-size="38" fill="#000000" text-anchor="middle">S</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="r"><rect width="64" height="64" rx="12"/></clipPath><g clip-path="url(#r)"><rect width="64" height="64" fill="#0021A5"/><rect width="64" height="8" fill="#FA4616"/></g><path fill="#FFFFFF" transform="translate(13.672 54.316) scale(0.02628 -0.02628)" d="M704 -7Q1080 -7 1209.5 123.5Q1339 254 1339 439Q1339 612 1232.5 681.5Q1126 751 821 810Q651 841 549.0 866.5Q447 892 447 974Q447 1033 515.5 1062.0Q584 1091 692 1091Q790 1091 861.5 1056.5Q933 1022 933 878H1337Q1337 1086 1203.5 1224.5Q1070 1363 696 1363Q323 1363 190.0 1234.5Q57 1106 57 927Q57 751 166.5 674.5Q276 598 571 539Q743 510 842.0 484.0Q941 458 941 382Q941 317 872.5 290.5Q804 264 701 264Q597 264 528.0 299.5Q459 335 459 481H56Q56 260 187.0 126.5Q318 -7 704 -7Z"/></svg>

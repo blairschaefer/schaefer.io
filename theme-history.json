@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-18",
-    "palette": "slate-cool",
-    "font": "ibm-plex",
-    "reasoning": "After yesterday's dark charcoal, switching to a cooler medium-toned palette with a technical monospace-inspired font for variety."
-  },
-  {
     "date": "2026-08-19",
     "palette": "warm-paper",
     "font": "fraunces-inter",
@@ -598,5 +592,11 @@
     "palette": "warm-paper",
     "font": "fraunces-inter",
     "reasoning": "Warm, light palette with elegant serif pairing for a cozy Sunday after several cool/dark days."
+  },
+  {
+    "date": "2026-12-01",
+    "palette": "uf-night",
+    "font": "uf-atkinson",
+    "reasoning": "After several light palettes, a dark uf-night theme restores balance, and Atkinson's high legibility suits it without repeating any recent font."
   }
 ]

@@ -28,7 +28,14 @@ HISTORY_JSON = REPO_ROOT / "theme-history.json"
 # How many recent selections to avoid repeating
 HISTORY_LOOKBACK = 5
 
-MODEL = "claude-sonnet-4-5"
+# Models to try, in order. Anthropic retires older models from time to time
+# (claude-sonnet-4-5 was retired on 2026-11-30, which broke this script), so
+# the script falls through to the next model if one is no longer available.
+# To pin a different model without editing code, set a THEME_MODEL repository
+# variable/secret and pass it in the workflow's env.
+MODELS = [
+    m for m in (os.environ.get("THEME_MODEL"), "claude-sonnet-5-5", "claude-haiku-5-5") if m
+]
 MAX_TOKENS = 400
 
 
@@ -87,11 +94,22 @@ Respond with ONLY a JSON object on a single line, no markdown, no commentary:
 
 def call_claude(prompt: str) -> dict:
     client = anthropic.Anthropic()  # Reads ANTHROPIC_API_KEY from env
-    message = client.messages.create(
-        model=MODEL,
-        max_tokens=MAX_TOKENS,
-        messages=[{"role": "user", "content": prompt}],
-    )
+    message = None
+    for model in MODELS:
+        try:
+            message = client.messages.create(
+                model=model,
+                max_tokens=MAX_TOKENS,
+                messages=[{"role": "user", "content": prompt}],
+            )
+            print(f"Using model: {model}")
+            break
+        except anthropic.NotFoundError as e:
+            # Retired or unknown model: try the next one in the list.
+            print(f"WARNING: model {model} unavailable ({e}); trying next.", file=sys.stderr)
+            last_error = e
+    if message is None:
+        raise last_error
     text = "".join(
         block.text for block in message.content if block.type == "text"
     ).strip()

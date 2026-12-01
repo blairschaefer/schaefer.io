@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-19",
-    "palette": "warm-paper",
-    "font": "fraunces-inter",
-    "reasoning": "Shifting to a warm, light palette after recent cool/dark themes, paired with a serif-sans combo for editorial warmth."
-  },
-  {
     "date": "2026-08-20",
     "palette": "sage",
     "font": "space-grotesk",
@@ -598,5 +592,11 @@
     "palette": "uf-night",
     "font": "uf-atkinson",
     "reasoning": "After several light palettes, a dark uf-night theme restores balance, and Atkinson's high legibility suits it without repeating any recent font."
+  },
+  {
+    "date": "2026-12-01",
+    "palette": "uf-paper",
+    "font": "uf-source-serif",
+    "reasoning": "A light, warm paper palette with a serif follows the dark uf-night entry, and it avoids repeating the recent palettes and the uf-atkinson font."
   }
 ]

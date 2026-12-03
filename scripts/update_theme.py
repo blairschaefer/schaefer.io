@@ -88,38 +88,72 @@ Pick ONE palette and ONE font for today. Rules:
 - Vary the mood: don't pick three dark palettes in a row, alternate light/dark when reasonable.
 - Aim for combinations that feel coherent (e.g., serif fonts pair well with warm paper-like palettes).
 
-Respond with ONLY a JSON object on a single line, no markdown, no commentary:
-{{"palette": "<palette_name>", "font": "<font_name>", "reasoning": "<one short sentence>"}}"""
+Record your choice by calling the pick_theme tool, with a one-sentence reasoning."""
 
 
-def call_claude(prompt: str) -> dict:
+def theme_tool(theme_data: dict) -> dict:
+    """Tool schema that only accepts palette and font names from theme.json."""
+    return {
+        "name": "pick_theme",
+        "description": "Record today's palette and font choice for the website.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "palette": {"type": "string", "enum": [p["name"] for p in theme_data["palettes"]]},
+                "font": {"type": "string", "enum": [f["name"] for f in theme_data["fonts"]]},
+                "reasoning": {"type": "string", "description": "One short sentence."},
+            },
+            "required": ["palette", "font", "reasoning"],
+        },
+    }
+
+
+def parse_text_choice(text: str) -> dict:
+    """Fallback: pull the first JSON object out of a plain-text reply."""
+    decoder = json.JSONDecoder()
+    for i, ch in enumerate(text):
+        if ch == "{":
+            try:
+                obj, _ = decoder.raw_decode(text[i:])
+                if isinstance(obj, dict) and "palette" in obj and "font" in obj:
+                    return obj
+            except json.JSONDecodeError:
+                continue
+    raise ValueError(f"no palette/font JSON found in reply: {text[:300]!r}")
+
+
+def call_claude(prompt: str, theme_data: dict) -> dict:
     client = anthropic.Anthropic()  # Reads ANTHROPIC_API_KEY from env
-    message = None
+    tool = theme_tool(theme_data)
+    last_error = None
     for model in MODELS:
-        try:
-            message = client.messages.create(
-                model=model,
-                max_tokens=MAX_TOKENS,
-                messages=[{"role": "user", "content": prompt}],
-            )
-            print(f"Using model: {model}")
-            break
-        except anthropic.NotFoundError as e:
-            # Retired or unknown model: try the next one in the list.
-            print(f"WARNING: model {model} unavailable ({e}); trying next.", file=sys.stderr)
-            last_error = e
-    if message is None:
-        raise last_error
-    text = "".join(
-        block.text for block in message.content if block.type == "text"
-    ).strip()
-
-    # Strip code fences if Claude added them despite instructions
-    if text.startswith("```"):
-        lines = text.splitlines()
-        text = "\n".join(lines[1:-1] if lines[-1].startswith("```") else lines[1:])
-
-    return json.loads(text)
+        for attempt in (1, 2):
+            try:
+                # Forcing the tool call makes Claude answer in structured form,
+                # so stray prose or formatting in the reply can't break parsing.
+                message = client.messages.create(
+                    model=model,
+                    max_tokens=MAX_TOKENS,
+                    tools=[tool],
+                    tool_choice={"type": "tool", "name": tool["name"]},
+                    messages=[{"role": "user", "content": prompt}],
+                )
+            except anthropic.NotFoundError as e:
+                # Retired or unknown model: try the next one in the list.
+                print(f"WARNING: model {model} unavailable ({e}); trying next.", file=sys.stderr)
+                last_error = e
+                break
+            print(f"Using model: {model} (attempt {attempt})")
+            for block in message.content:
+                if block.type == "tool_use" and block.name == tool["name"]:
+                    return dict(block.input)
+            text = "".join(b.text for b in message.content if b.type == "text")
+            try:
+                return parse_text_choice(text)
+            except ValueError as e:
+                print(f"WARNING: unusable reply from {model}: {e}", file=sys.stderr)
+                last_error = e
+    raise last_error
 
 
 def render_css(palette: dict, font: dict, palette_name: str, font_name: str) -> str:
@@ -190,7 +224,7 @@ def main() -> int:
     prompt = build_prompt(theme_data, history)
     print("Calling Claude...")
     try:
-        choice = call_claude(prompt)
+        choice = call_claude(prompt, theme_data)
     except Exception as e:
         print(f"ERROR calling Claude: {e}", file=sys.stderr)
         return 1

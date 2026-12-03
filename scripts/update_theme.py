@@ -36,7 +36,10 @@ HISTORY_LOOKBACK = 5
 MODELS = [
     m for m in (os.environ.get("THEME_MODEL"), "claude-sonnet-5-5", "claude-haiku-5-5") if m
 ]
-MAX_TOKENS = 400
+# Newer models think before answering, and max_tokens covers thinking plus the
+# answer. 400 was too small (the reply could run out before any answer), so
+# leave generous room; a typical run still uses a small fraction of this.
+MAX_TOKENS = 8000
 
 
 def load_json(path: Path, default):
@@ -88,7 +91,7 @@ Pick ONE palette and ONE font for today. Rules:
 - Vary the mood: don't pick three dark palettes in a row, alternate light/dark when reasonable.
 - Aim for combinations that feel coherent (e.g., serif fonts pair well with warm paper-like palettes).
 
-Record your choice by calling the pick_theme tool, with a one-sentence reasoning."""
+Record your choice by calling the pick_theme tool exactly once, with a one-sentence reasoning. Do not answer in plain text."""
 
 
 def theme_tool(theme_data: dict) -> dict:
@@ -96,6 +99,7 @@ def theme_tool(theme_data: dict) -> dict:
     return {
         "name": "pick_theme",
         "description": "Record today's palette and font choice for the website.",
+        "strict": True,  # input must match the schema exactly
         "input_schema": {
             "type": "object",
             "properties": {
@@ -104,6 +108,7 @@ def theme_tool(theme_data: dict) -> dict:
                 "reasoning": {"type": "string", "description": "One short sentence."},
             },
             "required": ["palette", "font", "reasoning"],
+            "additionalProperties": False,
         },
     }
 
@@ -129,18 +134,24 @@ def call_claude(prompt: str, theme_data: dict) -> dict:
     for model in MODELS:
         for attempt in (1, 2):
             try:
-                # Forcing the tool call makes Claude answer in structured form,
-                # so stray prose or formatting in the reply can't break parsing.
+                # A strict tool gives a structured answer that must match the
+                # schema. Newer models reject a *forced* tool_choice, so use
+                # "auto" and ask for the tool in the prompt instead.
                 message = client.messages.create(
                     model=model,
                     max_tokens=MAX_TOKENS,
                     tools=[tool],
-                    tool_choice={"type": "tool", "name": tool["name"]},
+                    tool_choice={"type": "auto"},
                     messages=[{"role": "user", "content": prompt}],
                 )
             except anthropic.NotFoundError as e:
                 # Retired or unknown model: try the next one in the list.
                 print(f"WARNING: model {model} unavailable ({e}); trying next.", file=sys.stderr)
+                last_error = e
+                break
+            except anthropic.BadRequestError as e:
+                # This model rejects some part of the request; try the next one.
+                print(f"WARNING: model {model} rejected the request ({e}); trying next.", file=sys.stderr)
                 last_error = e
                 break
             print(f"Using model: {model} (attempt {attempt})")
@@ -151,7 +162,9 @@ def call_claude(prompt: str, theme_data: dict) -> dict:
             try:
                 return parse_text_choice(text)
             except ValueError as e:
-                print(f"WARNING: unusable reply from {model}: {e}", file=sys.stderr)
+                kinds = [b.type for b in message.content]
+                print(f"WARNING: unusable reply from {model} (stop_reason={message.stop_reason}, "
+                      f"blocks={kinds}): {e}", file=sys.stderr)
                 last_error = e
     raise last_error
 

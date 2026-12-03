@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-21",
-    "palette": "midnight",
-    "font": "inter",
-    "reasoning": "After yesterday's light sage palette, shifting to a dark midnight theme pairs well with the clean, modern Inter font for a sophisticated Friday evening aesthetic."
-  },
-  {
     "date": "2026-08-22",
     "palette": "linen",
     "font": "playfair-source",
@@ -598,5 +592,11 @@
     "palette": "uf-cool-grey",
     "font": "uf-plex",
     "reasoning": "Cool grey avoids the recent night and paper palettes, and pairs cleanly with IBM Plex, which also avoids the last two fonts (Atkinson and Source Serif)."
+  },
+  {
+    "date": "2026-12-03",
+    "palette": "uf-warm-grey",
+    "font": "uf-atkinson",
+    "reasoning": "Warm grey is a fresh palette outside the last three, and Atkinson is the only font not used in the last two entries (the date-based window would exclude all three fonts, so I used the last two selections), and it pairs cleanly with a soft neutral."
   }
 ]

@@ -1,26 +1,26 @@
 /*
  * theme.css — auto-rotated daily by .github/workflows/daily-theme.yml
- * Theme: "uf-cool-grey" + "uf-plex"
- * Last updated: 2026-12-02 UTC
+ * Theme: "uf-warm-grey" + "uf-atkinson"
+ * Last updated: 2026-12-03 UTC
  *
  * This file is overwritten by the automated daily theme rotation.
  * To change which themes are eligible, edit theme.json (not this file).
  */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap');
 
 :root {
     /* Typography */
-    --font-heading: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-heading: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
 
     /* Page */
-    --color-page-bg: #EEEFEF;
+    --color-page-bg: #F2F0F1;
     --color-text: #343741;
 
     /* Card */
     --color-card-bg: #FFFFFF;
-    --color-card-border: #C7C9C8;
+    --color-card-border: #D8D4D7;
     --color-card-shadow: rgba(52, 55, 65, 0.08);
 
     /* Avatar */

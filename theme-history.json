@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-22",
-    "palette": "linen",
-    "font": "playfair-source",
-    "reasoning": "A light, warm palette paired with an elegant serif to contrast yesterday's dark midnight theme and avoid recent selections."
-  },
-  {
     "date": "2026-08-23",
     "palette": "rose-quartz",
     "font": "system",
@@ -598,5 +592,11 @@
     "palette": "uf-warm-grey",
     "font": "uf-atkinson",
     "reasoning": "Warm grey is a fresh palette outside the last three, and Atkinson is the only font not used in the last two entries (the date-based window would exclude all three fonts, so I used the last two selections), and it pairs cleanly with a soft neutral."
+  },
+  {
+    "date": "2026-12-04",
+    "palette": "uf-white",
+    "font": "uf-source-serif",
+    "reasoning": "Clean white with Source Serif avoids all recent palettes and fonts, and gives a crisp, readable editorial feel after several grey and paper days."
   }
 ]

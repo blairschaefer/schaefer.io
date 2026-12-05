@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-23",
-    "palette": "rose-quartz",
-    "font": "system",
-    "reasoning": "A soft, light palette paired with clean system font for Sunday simplicity after yesterday's elegant serif."
-  },
-  {
     "date": "2026-08-24",
     "palette": "ink-blue",
     "font": "ibm-plex",
@@ -598,5 +592,11 @@
     "palette": "uf-white",
     "font": "uf-source-serif",
     "reasoning": "Clean white with Source Serif avoids all recent palettes and fonts, and gives a crisp, readable editorial feel after several grey and paper days."
+  },
+  {
+    "date": "2026-12-05",
+    "palette": "uf-cool-grey-11",
+    "font": "uf-plex",
+    "reasoning": "After three light palettes, a dark cool grey with IBM Plex is a coherent, calm shift that avoids recent palettes and fonts."
   }
 ]

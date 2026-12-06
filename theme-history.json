@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-24",
-    "palette": "ink-blue",
-    "font": "ibm-plex",
-    "reasoning": "A technical, structured pairing that shifts to a darker palette after yesterday's light rose-quartz while avoiding recent selections."
-  },
-  {
     "date": "2026-08-25",
     "palette": "warm-paper",
     "font": "fraunces-inter",
@@ -598,5 +592,11 @@
     "palette": "uf-cool-grey-11",
     "font": "uf-plex",
     "reasoning": "After three light palettes, a dark cool grey with IBM Plex is a coherent, calm shift that avoids recent palettes and fonts."
+  },
+  {
+    "date": "2026-12-06",
+    "palette": "uf-paper",
+    "font": "uf-atkinson",
+    "reasoning": "A light, warm paper palette follows yesterday's dark cool-grey-11, and Atkinson is the only font not used in the last two days, giving a calm and readable Sunday feel."
   }
 ]

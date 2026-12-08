@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-26",
-    "palette": "slate-cool",
-    "font": "space-grotesk",
-    "reasoning": "A cool, modern combination that contrasts yesterday's warm palette while avoiding recent selections."
-  },
-  {
     "date": "2026-08-27",
     "palette": "sage",
     "font": "inter",
@@ -598,5 +592,11 @@
     "palette": "uf-warm-grey",
     "font": "uf-source-serif",
     "reasoning": "Warm grey hasn't been used in the last 3 days, and Source Serif avoids the recent Plex and Atkinson while pairing naturally with a warm, paper-like tone."
+  },
+  {
+    "date": "2026-12-08",
+    "palette": "uf-night",
+    "font": "uf-plex",
+    "reasoning": "Night breaks the run of light palettes and avoids recent palettes and fonts, and IBM Plex gives it a clean, technical feel."
   }
 ]

@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-25",
-    "palette": "warm-paper",
-    "font": "fraunces-inter",
-    "reasoning": "A warm, light palette with elegant serif-sans pairing after yesterday's cooler ink-blue theme."
-  },
-  {
     "date": "2026-08-26",
     "palette": "slate-cool",
     "font": "space-grotesk",
@@ -598,5 +592,11 @@
     "palette": "uf-paper",
     "font": "uf-atkinson",
     "reasoning": "A light, warm paper palette follows yesterday's dark cool-grey-11, and Atkinson is the only font not used in the last two days, giving a calm and readable Sunday feel."
+  },
+  {
+    "date": "2026-12-08",
+    "palette": "uf-warm-grey",
+    "font": "uf-source-serif",
+    "reasoning": "Warm grey hasn't been used in the last 3 days, and Source Serif avoids the recent Plex and Atkinson while pairing naturally with a warm, paper-like tone."
   }
 ]

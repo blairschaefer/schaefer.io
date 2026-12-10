@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-27",
-    "palette": "sage",
-    "font": "inter",
-    "reasoning": "Sage provides a calm, light palette after yesterday's cool slate, paired with the clean Inter font for a fresh, balanced aesthetic."
-  },
-  {
     "date": "2026-08-28",
     "palette": "midnight",
     "font": "playfair-source",
@@ -598,5 +592,11 @@
     "palette": "uf-night",
     "font": "uf-plex",
     "reasoning": "Night breaks the run of light palettes and avoids recent palettes and fonts, and IBM Plex gives it a clean, technical feel."
+  },
+  {
+    "date": "2026-12-10",
+    "palette": "uf-cool-grey",
+    "font": "uf-atkinson",
+    "reasoning": "A light cool grey follows the dark night theme, avoids recent palettes and fonts, and pairs cleanly with the highly legible Atkinson sans."
   }
 ]

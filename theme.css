@@ -1,47 +1,47 @@
 /*
  * theme.css — auto-rotated daily by .github/workflows/daily-theme.yml
- * Theme: "uf-night" + "uf-plex"
- * Last updated: 2026-12-08 UTC
+ * Theme: "uf-cool-grey" + "uf-atkinson"
+ * Last updated: 2026-12-10 UTC
  *
  * This file is overwritten by the automated daily theme rotation.
  * To change which themes are eligible, edit theme.json (not this file).
  */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap');
 
 :root {
     /* Typography */
-    --font-heading: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-heading: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
 
     /* Page */
-    --color-page-bg: #1E1F25;
-    --color-text: #FFFFFF;
+    --color-page-bg: #EEEFEF;
+    --color-text: #343741;
 
     /* Card */
-    --color-card-bg: #2A2C34;
-    --color-card-border: #3D4049;
-    --color-card-shadow: rgba(0, 0, 0, 0.35);
+    --color-card-bg: #FFFFFF;
+    --color-card-border: #C7C9C8;
+    --color-card-shadow: rgba(52, 55, 65, 0.08);
 
     /* Avatar */
-    --color-avatar-bg: #3D4049;
-    --color-avatar-bg-hover: #474A54;
-    --color-avatar-border: #5A5D67;
-    --color-avatar-border-hover: #C7C9C8;
+    --color-avatar-bg: #F4F4F5;
+    --color-avatar-bg-hover: #ECECED;
+    --color-avatar-border: #C7C9C8;
+    --color-avatar-border-hover: #A9ABAB;
 
     /* Text hierarchy */
-    --color-heading: #FFFFFF;
-    --color-subtitle: #C7C9C8;
-    --color-body: #E8E8EA;
-    --color-muted: #A9ACB3;
+    --color-heading: #343741;
+    --color-subtitle: #5B5E67;
+    --color-body: #343741;
+    --color-muted: #6B6E76;
 
     /* Links */
-    --color-link: #E8E8EA;
-    --color-link-hover: #FFFFFF;
-    --color-link-border: #5A5D67;
-    --color-link-border-hover: #C7C9C8;
-    --color-link-bg-hover: #3D4049;
+    --color-link: #343741;
+    --color-link-hover: #0021A5;
+    --color-link-border: #C7C9C8;
+    --color-link-border-hover: #343741;
+    --color-link-bg-hover: #F4F4F5;
 
     /* Decorative */
-    --color-floating: #5A5D67;
+    --color-floating: #C7C9C8;
 }

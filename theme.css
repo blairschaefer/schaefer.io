@@ -1,30 +1,30 @@
 /*
  * theme.css — auto-rotated daily by .github/workflows/daily-theme.yml
- * Theme: "uf-cool-grey" + "uf-atkinson"
- * Last updated: 2026-12-10 UTC
+ * Theme: "uf-paper" + "uf-source-serif"
+ * Last updated: 2026-12-11 UTC
  *
  * This file is overwritten by the automated daily theme rotation.
  * To change which themes are eligible, edit theme.json (not this file).
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
 
 :root {
     /* Typography */
-    --font-heading: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
-    --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --font-heading: 'Source Serif 4', Georgia, serif;
+    --font-body: 'Source Serif 4', Georgia, serif;
 
     /* Page */
-    --color-page-bg: #EEEFEF;
+    --color-page-bg: #FFFFFF;
     --color-text: #343741;
 
     /* Card */
-    --color-card-bg: #FFFFFF;
-    --color-card-border: #C7C9C8;
+    --color-card-bg: #FAF9FA;
+    --color-card-border: #D8D4D7;
     --color-card-shadow: rgba(52, 55, 65, 0.08);
 
     /* Avatar */
-    --color-avatar-bg: #F4F4F5;
+    --color-avatar-bg: #F1EFF0;
     --color-avatar-bg-hover: #ECECED;
     --color-avatar-border: #C7C9C8;
     --color-avatar-border-hover: #A9ABAB;

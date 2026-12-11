@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-28",
-    "palette": "midnight",
-    "font": "playfair-source",
-    "reasoning": "Shifting to a dark, elegant palette with sophisticated serif pairing after several lighter days."
-  },
-  {
     "date": "2026-08-29",
     "palette": "rose-quartz",
     "font": "system",
@@ -598,5 +592,11 @@
     "palette": "uf-cool-grey",
     "font": "uf-atkinson",
     "reasoning": "A light cool grey follows the dark night theme, avoids recent palettes and fonts, and pairs cleanly with the highly legible Atkinson sans."
+  },
+  {
+    "date": "2026-12-11",
+    "palette": "uf-paper",
+    "font": "uf-source-serif",
+    "reasoning": "Paper with Source Serif is a warm, coherent pairing that avoids recent palettes and fonts and softens the mood after the cool grey."
   }
 ]

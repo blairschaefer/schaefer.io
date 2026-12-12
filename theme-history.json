@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-29",
-    "palette": "rose-quartz",
-    "font": "system",
-    "reasoning": "Choosing a light, warm palette after yesterday's dark midnight theme, paired with clean system fonts for weekend simplicity."
-  },
-  {
     "date": "2026-08-30",
     "palette": "linen",
     "font": "ibm-plex",
@@ -598,5 +592,11 @@
     "palette": "uf-paper",
     "font": "uf-source-serif",
     "reasoning": "Paper with Source Serif is a warm, coherent pairing that avoids recent palettes and fonts and softens the mood after the cool grey."
+  },
+  {
+    "date": "2026-12-12",
+    "palette": "uf-cool-grey-11",
+    "font": "uf-plex",
+    "reasoning": "A dark cool grey follows yesterday's light paper, avoids the last three palettes and last two fonts, and pairs cleanly with IBM Plex."
   }
 ]

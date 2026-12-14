@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-08-31",
-    "palette": "warm-paper",
-    "font": "fraunces-inter",
-    "reasoning": "A warm, light palette with a serif-sans combination after yesterday's linen provides gentle contrast and Monday morning warmth."
-  },
-  {
     "date": "2026-09-01",
     "palette": "slate-cool",
     "font": "space-grotesk",
@@ -598,5 +592,11 @@
     "palette": "uf-white",
     "font": "uf-atkinson",
     "reasoning": "Crisp white with Atkinson is a clean, highly legible light option that avoids the last three palettes and last two fonts, and contrasts yesterday's darker cool-grey-11."
+  },
+  {
+    "date": "2026-12-14",
+    "palette": "uf-warm-grey",
+    "font": "uf-source-serif",
+    "reasoning": "Warm grey avoids the last three palettes, and Source Serif is the only font not used in the last two days, which makes a cozy, coherent pairing."
   }
 ]

@@ -20,6 +20,7 @@ The design follows the University of Florida brand guidelines:
 | `theme-history.json` | Record of recent selections | **Yes** — appended daily |
 | `scripts/update_theme.py` | The rotation script | No |
 | `.github/workflows/daily-theme.yml` | Daily cron workflow | No |
+| `_headers` | Cloudflare Pages headers: browsers recheck `theme.css` on every visit, so a new day's theme shows right away | No |
 
 ## One-time setup
 

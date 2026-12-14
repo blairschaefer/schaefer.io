@@ -12,13 +12,13 @@
          IBM Plex Mono for the AI footnote. Not part of the daily font rotation. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wght@800&family=IBM+Plex+Mono:wght@400&display=swap">
     <style>
-        /* UF accent layer: set once per day by the script at the bottom of this file.
-           It sits on top of theme.css, so the daily palette/font rotation is untouched. */
+        /* DNSP Alternate accents. Fin Aluminum draws every line; UF Orange appears
+           once, as a single signal whose position the script at the bottom of this
+           file moves each day. Sits on top of theme.css, so the daily palette/font
+           rotation is untouched. */
         :root {
-            --uf-a: #FA4616;
-            --uf-a2: #F2A900;
-            --uf-b: #0021A5;
-            --uf-b2: #0021A5;
+            --dnsp-aluminum: #8C9BAE;
+            --dnsp-orange: #FA4616;
         }
 
         * {
@@ -191,49 +191,57 @@
             .link { width: 100%; max-width: 260px; justify-content: center; }
         }
 
-        /* ---- Pinstripe accents --------------------------------------------- */
+        /* ---- DNSP Alternate lines and signal ------------------------------ */
         :root { --font-name: 'Anybody', 'IBM Plex Sans', system-ui, sans-serif; --weight-name: 800; }
         .container { position: relative; overflow: hidden; }
 
-        /* Two-tone UF stripe across the top of the card */
+        /* Fin Aluminum hairline across the top of the card */
         .container::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
-            height: 4px;
-            background: linear-gradient(90deg,
-                var(--uf-a) 0%, var(--uf-a2) 64%,
-                var(--uf-b) 64%, var(--uf-b2) 100%);
+            height: 2px;
+            background: var(--dnsp-aluminum);
         }
 
-        /* Thin accent ring around the portrait, offset from the photo */
-        .avatar {
-            border-color: var(--color-card-bg);
-            box-shadow: 0 0 0 2px var(--uf-a);
-        }
+        /* Thin aluminum ring around the portrait, offset from the photo */
+        .avatar,
         .avatar:hover {
             border-color: var(--color-card-bg);
-            box-shadow: 0 0 0 2px var(--uf-b);
+            box-shadow: 0 0 0 2px var(--dnsp-aluminum);
         }
 
-        /* Short rule between location and bio */
+        /* Short aluminum rule between location and bio */
         .rule {
             display: block;
             width: 28px;
             height: 2px;
-            border-radius: 1px;
-            background: var(--uf-b);
+            background: var(--dnsp-aluminum);
             margin: -8px auto 22px;
         }
 
-        .link:hover,
-        .link:focus-visible {
-            color: var(--uf-a);
-            border-color: var(--uf-a);
-        }
+        .floating-element { background: var(--dnsp-aluminum); }
 
-        .floating-element:nth-child(1) { background: var(--uf-a); }
-        .floating-element:nth-child(2) { background: var(--uf-b); }
+        /* The one UF Orange signal. Only one of these applies on any day. */
+        .title::before {
+            content: '';
+            display: none;
+            width: 10px;
+            height: 10px;
+            margin-right: 10px;
+            vertical-align: 1px;
+            background: var(--dnsp-orange);
+        }
+        [data-signal="location"] .title::before { display: inline-block; }
+        [data-signal="rule"] .rule { background: var(--dnsp-orange); }
+        [data-signal="stripe"] .container::before {
+            background: linear-gradient(90deg,
+                var(--dnsp-orange) 0 72px, var(--dnsp-aluminum) 72px 100%);
+        }
+        [data-signal="portrait"] .avatar,
+        [data-signal="portrait"] .avatar:hover {
+            box-shadow: 0 0 0 2px var(--dnsp-orange);
+        }
     </style>
 </head>
 <body>
@@ -281,45 +289,16 @@
     </main>
 
     <script>
-    /* UF accent rotation, per the UF Brand Center color strategy
-       (brandcenter.ufl.edu/colors): web work uses only Core Orange and Core Blue,
-       with the two approved gradients (Core Orange + Alachua, Core Blue + Dark Blue).
-       Both core colors appear every day; the lead alternates. One step per UTC day,
-       on the same calendar as theme.css. Brand hex values are never altered. */
+    /* DNSP Alternate signal. UF Orange appears once on the page; each UTC day
+       (the same calendar as theme.css) it moves to a different element. */
     (function () {
-        var O = '#FA4616', ALACHUA = '#F2A900', B = '#0021A5', DARK_BLUE = '#002657';
-        var ROTATION = [
-            { name: 'Core Orange',          a: O, a2: O,         b: B, b2: B },
-            { name: 'Core Blue',            a: B, a2: B,         b: O, b2: O },
-            { name: 'Orange + Alachua',     a: O, a2: ALACHUA,   b: B, b2: B },
-            { name: 'Core Blue + Dark Blue', a: B, a2: DARK_BLUE, b: O, b2: O }
-        ];
-        var root = document.documentElement;
-        var current = 0;
-
-        function pageIsDark() {
-            var hex = getComputedStyle(root).getPropertyValue('--color-page-bg').trim().replace('#', '');
-            if (hex.length === 3) hex = hex.replace(/./g, '$&$&');
-            if (!/^[0-9a-f]{6}$/i.test(hex)) return false;
-            var r = parseInt(hex.slice(0, 2), 16), g = parseInt(hex.slice(2, 4), 16), b = parseInt(hex.slice(4, 6), 16);
-            return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.4;
-        }
-
-        function apply(i) {
-            var n = ROTATION.length;
-            current = ((i % n) + n) % n;
-            var d = ROTATION[current];
-            // On dark palettes, orange takes the lead so the most visible marks stay legible.
-            if (pageIsDark() && d.a !== O) d = { name: d.name, a: d.b, a2: d.b2, b: d.a, b2: d.a2 };
-
-            root.style.setProperty('--uf-a', d.a);
-            root.style.setProperty('--uf-a2', d.a2);
-            root.style.setProperty('--uf-b', d.b);
-            root.style.setProperty('--uf-b2', d.b2);
-            root.setAttribute('data-uf-accent', ROTATION[current].name);
-        }
-
-        apply(Math.floor(Date.now() / 86400000));
+        var SIGNALS = ['location', 'rule', 'stripe', 'portrait'];
+        var day = Math.floor(Date.now() / 86400000);
+        document.documentElement.setAttribute('data-signal', SIGNALS[day % SIGNALS.length]);
+        window.dnspSignal = {
+            signals: SIGNALS,
+            set: function (name) { document.documentElement.setAttribute('data-signal', name); }
+        };
     })();
     </script>
 </body>

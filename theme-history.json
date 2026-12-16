@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-04",
-    "palette": "midnight",
-    "font": "playfair-source",
-    "reasoning": "Elegant serif pairing with a dark palette after several lighter days, avoiding recent selections."
-  },
-  {
     "date": "2026-09-05",
     "palette": "charcoal",
     "font": "ibm-plex",
@@ -598,5 +592,11 @@
     "palette": "dnsp-mist",
     "font": "uf-atkinson",
     "reasoning": "A light, cool mist palette follows yesterday's dark navy, and Atkinson is the only font not used in the last two days, giving a clean, legible pairing."
+  },
+  {
+    "date": "2026-12-16",
+    "palette": "dnsp-off-white",
+    "font": "uf-source-serif",
+    "reasoning": "Source Serif is the only font not used in the last two days, and it pairs naturally with the paper-like off-white palette, which hasn't been used recently."
   }
 ]

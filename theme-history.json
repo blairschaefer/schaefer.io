@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-05",
-    "palette": "charcoal",
-    "font": "ibm-plex",
-    "reasoning": "After sage's lightness and midnight's drama, charcoal offers a balanced dark sophistication that pairs well with the technical clarity of IBM Plex."
-  },
-  {
     "date": "2026-09-06",
     "palette": "linen",
     "font": "fraunces-inter",
@@ -598,5 +592,11 @@
     "palette": "dnsp-off-white",
     "font": "uf-source-serif",
     "reasoning": "Source Serif is the only font not used in the last two days, and it pairs naturally with the paper-like off-white palette, which hasn't been used recently."
+  },
+  {
+    "date": "2026-12-17",
+    "palette": "dnsp-dark-blue",
+    "font": "uf-plex",
+    "reasoning": "After two light palettes, a dark blue with the clean, technical IBM Plex (the font used least recently) shifts the mood while avoiding recent palettes and the last two fonts."
   }
 ]

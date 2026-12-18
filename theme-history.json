@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-06",
-    "palette": "linen",
-    "font": "fraunces-inter",
-    "reasoning": "After two dark palettes, choosing a light linen palette with elegant serif font creates a warm, readable Sunday aesthetic."
-  },
-  {
     "date": "2026-09-07",
     "palette": "ink-blue",
     "font": "space-grotesk",
@@ -598,5 +592,11 @@
     "palette": "dnsp-dark-blue",
     "font": "uf-plex",
     "reasoning": "After two light palettes, a dark blue with the clean, technical IBM Plex (the font used least recently) shifts the mood while avoiding recent palettes and the last two fonts."
+  },
+  {
+    "date": "2026-12-18",
+    "palette": "dnsp-steel",
+    "font": "uf-atkinson",
+    "reasoning": "Steel is a fresh, mid-tone palette after yesterday's dark blue, and Atkinson is the least recently used font (the rules can't all be met because the last two days used all three fonts)."
   }
 ]

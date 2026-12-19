@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-07",
-    "palette": "ink-blue",
-    "font": "space-grotesk",
-    "reasoning": "After the warm linen yesterday, ink-blue provides a cool, medium-dark contrast while space-grotesk offers a modern geometric feel distinct from the last two days' serif-heavy choices."
-  },
-  {
     "date": "2026-09-08",
     "palette": "rose-quartz",
     "font": "inter",
@@ -598,5 +592,11 @@
     "palette": "dnsp-steel",
     "font": "uf-atkinson",
     "reasoning": "Steel is a fresh, mid-tone palette after yesterday's dark blue, and Atkinson is the least recently used font (the rules can't all be met because the last two days used all three fonts)."
+  },
+  {
+    "date": "2026-12-19",
+    "palette": "dnsp-feature",
+    "font": "uf-source-serif",
+    "reasoning": "Feature avoids the recent palettes and breaks the run of dark and steel tones, and Source Serif is the only font not used in the last two days."
   }
 ]

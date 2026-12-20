@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-08",
-    "palette": "rose-quartz",
-    "font": "inter",
-    "reasoning": "After several darker palettes, rose-quartz provides a light, warm contrast and pairs well with the clean neutrality of Inter."
-  },
-  {
     "date": "2026-09-10",
     "palette": "sage",
     "font": "playfair-source",
@@ -598,5 +592,11 @@
     "palette": "dnsp-feature",
     "font": "uf-source-serif",
     "reasoning": "Feature avoids the recent palettes and breaks the run of dark and steel tones, and Source Serif is the only font not used in the last two days."
+  },
+  {
+    "date": "2026-12-20",
+    "palette": "dnsp-off-white",
+    "font": "uf-plex",
+    "reasoning": "A light off-white palette gives relief after several mid-to-dark days, and Plex is the only font not used in the last two days."
   }
 ]

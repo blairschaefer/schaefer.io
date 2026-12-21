@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-10",
-    "palette": "sage",
-    "font": "playfair-source",
-    "reasoning": "Sage provides a calm, natural aesthetic after yesterday's rose-quartz, pairing well with the elegant serif Playfair."
-  },
-  {
     "date": "2026-09-11",
     "palette": "terminal",
     "font": "ibm-plex",
@@ -598,5 +592,11 @@
     "palette": "dnsp-off-white",
     "font": "uf-plex",
     "reasoning": "A light off-white palette gives relief after several mid-to-dark days, and Plex is the only font not used in the last two days."
+  },
+  {
+    "date": "2026-12-21",
+    "palette": "dnsp-navy",
+    "font": "uf-atkinson",
+    "reasoning": "A deep navy suits the winter solstice and follows yesterday's light off-white, while Atkinson is the only font not used in the last two days."
   }
 ]

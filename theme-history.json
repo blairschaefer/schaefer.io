@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-11",
-    "palette": "terminal",
-    "font": "ibm-plex",
-    "reasoning": "Terminal palette offers a technical, high-contrast aesthetic that pairs well with the monospaced-inspired IBM Plex, creating a distinct shift from yesterday's natural sage theme."
-  },
-  {
     "date": "2026-09-12",
     "palette": "warm-paper",
     "font": "fraunces-inter",
@@ -598,5 +592,11 @@
     "palette": "dnsp-navy",
     "font": "uf-atkinson",
     "reasoning": "A deep navy suits the winter solstice and follows yesterday's light off-white, while Atkinson is the only font not used in the last two days."
+  },
+  {
+    "date": "2026-12-22",
+    "palette": "dnsp-mist",
+    "font": "uf-source-serif",
+    "reasoning": "A light, soft mist palette follows yesterday's dark navy, and Source Serif is the only font not used in the last two days and suits the calm paper-like tone."
   }
 ]

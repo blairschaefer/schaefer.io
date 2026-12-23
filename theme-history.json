@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-12",
-    "palette": "warm-paper",
-    "font": "fraunces-inter",
-    "reasoning": "After yesterday's technical terminal palette, warm-paper with fraunces-inter brings a cozy, readable serif combination for weekend browsing."
-  },
-  {
     "date": "2026-09-13",
     "palette": "slate-cool",
     "font": "system",
@@ -598,5 +592,11 @@
     "palette": "dnsp-mist",
     "font": "uf-source-serif",
     "reasoning": "A light, soft mist palette follows yesterday's dark navy, and Source Serif is the only font not used in the last two days and suits the calm paper-like tone."
+  },
+  {
+    "date": "2026-12-23",
+    "palette": "dnsp-dark-blue",
+    "font": "uf-plex",
+    "reasoning": "Dark blue follows yesterday's light mist for contrast, fits a winter evening, and pairs cleanly with IBM Plex, the only font not used in the last two days."
   }
 ]

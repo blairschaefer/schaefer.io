@@ -1,46 +1,46 @@
 /*
  * theme.css — auto-rotated daily by .github/workflows/daily-theme.yml
- * Theme: "dnsp-mist" + "uf-source-serif"
- * Last updated: 2026-12-22 UTC
+ * Theme: "dnsp-dark-blue" + "uf-plex"
+ * Last updated: 2026-12-23 UTC
  *
  * This file is overwritten by the automated daily theme rotation.
  * To change which themes are eligible, edit theme.json (not this file).
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap');
 
 :root {
     /* Typography */
-    --font-heading: 'Source Serif 4', Georgia, serif;
-    --font-body: 'Source Serif 4', Georgia, serif;
+    --font-heading: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
 
     /* Page */
-    --color-page-bg: #D7D8DA;
-    --color-text: #343741;
+    --color-page-bg: #002657;
+    --color-text: #F0EDE8;
 
     /* Card */
-    --color-card-bg: #F0EDE8;
+    --color-card-bg: #0A1A2F;
     --color-card-border: #8C9BAE;
     --color-card-shadow: rgba(10, 26, 47, 0);
 
     /* Avatar */
-    --color-avatar-bg: #F0EDE8;
-    --color-avatar-bg-hover: #F0EDE8;
+    --color-avatar-bg: #0A1A2F;
+    --color-avatar-bg-hover: #0A1A2F;
     --color-avatar-border: #8C9BAE;
-    --color-avatar-border-hover: #0A1A2F;
+    --color-avatar-border-hover: #F0EDE8;
 
     /* Text hierarchy */
-    --color-heading: #002657;
-    --color-subtitle: #343741;
-    --color-body: #343741;
-    --color-muted: #343741;
+    --color-heading: #F0EDE8;
+    --color-subtitle: #8C9BAE;
+    --color-body: #F0EDE8;
+    --color-muted: #8C9BAE;
 
     /* Links */
-    --color-link: #343741;
-    --color-link-hover: #F0EDE8;
+    --color-link: #F0EDE8;
+    --color-link-hover: #0A1A2F;
     --color-link-border: #8C9BAE;
-    --color-link-border-hover: #0A1A2F;
-    --color-link-bg-hover: #0A1A2F;
+    --color-link-border-hover: #F0EDE8;
+    --color-link-bg-hover: #F0EDE8;
 
     /* Decorative */
     --color-floating: #8C9BAE;

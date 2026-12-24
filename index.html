@@ -37,6 +37,10 @@ h1 { font-size:calc(var(--cell) * .36); line-height:.95; }
 .links a { background:var(--color-card-bg); padding:0 calc(var(--cell) * .12); font-size:calc(var(--cell) * .104); }
 .links svg { width:18px; height:18px; }
 .links a:focus-visible { outline-offset:-4px; }
+/* Low observable: shapes sit close to the tile color, and one a day carries the orange. */
+.tile { --k:color-mix(in srgb, var(--color-card-bg), var(--alum) 42%); }
+.tile .s { fill:var(--k); } .tile .h { fill:var(--h); } .tile .k { fill:var(--color-card-bg); }
+.tile .l { fill:none; stroke:var(--k); stroke-width:2; } .tile .l.w { stroke-width:4; }
 .tile svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
 .footnote { width:0; min-width:100%; margin-top:2px; padding:12px calc(var(--cell) * .16); background:var(--color-card-bg); }
 @media (max-width:920px) {
@@ -72,23 +76,39 @@ h1 { font-size:calc(var(--cell) * .36); line-height:.95; }
 function rng(day) { let a = Math.imul(day, 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 let day = Math.floor(Date.now() / 86400000);
 const $ = s => document.querySelector(s);
-/* Each day: one of eight arrangements, and freshly drawn tiles.
-   n name, f face, b bio, p place, l links; every other letter is a patterned tile. */
+/* Each day: one of eight arrangements, and a new draw of silhouettes.
+   n name, f face, b bio, p place, l links; every other letter is a silhouette tile. */
 const PLANS = [
   ['nnnnfa', 'cbbbdp', 'elghij'], ['afnnnn', 'pbbbcd', 'eghlij'], ['acdpeg', 'nnnnfh', 'lbbbij'], ['acfdeg', 'hnnnnl', 'ibbbpj'],
   ['acdefg', 'bbbplh', 'ijnnnn'], ['fnnnna', 'clbbbd', 'eghpij'], ['acdegp', 'hnnnnf', 'bbblij'], ['pacdfe', 'lbbbgh', 'nnnnij']];
 const PHONE = [['acde', 'nnnn', 'fppg', 'bbbb', 'llll'], ['nnnn', 'acfd', 'bbbb', 'ppeg', 'llll'], ['fppa', 'nnnn', 'bbbb', 'cdeg', 'llll'], ['acdf', 'nnnn', 'bbbb', 'gppe', 'llll']];
-const PAIRS = [['--navy', '--alum'], ['--blue', '--paper'], ['--alum', '--navy'], ['--paper', '--blue'], ['--mist', '--navy'], ['--gray', '--mist']];
-/* Motifs on a 100-unit square; k is the main ink, h the ink that can carry the signal. */
-const MOTIFS = [
-  (k, h) => [90, 70, 50].map((q, i) => `<circle cx="0" cy="100" r="${q}" fill="none" stroke="${k}" stroke-width="8"/>`).join('') + `<circle cx="0" cy="100" r="32" fill="${h}"/>`,
-  (k, h) => `<path d="M0 100L100 0V100Z" fill="${k}"/><path d="M0 50L50 0H0Z" fill="${h}"/>`,
-  (k, h) => [0, 1, 2, 3, 4].map(i => `<path d="M-10 ${i * 25 + 10}L50 ${i * 25 - 25}L110 ${i * 25 + 10}" fill="none" stroke="${i === 2 ? h : k}" stroke-width="9"/>`).join(''),
-  (k, h) => [...Array(25)].map((_, i) => `<circle cx="${10 + i % 5 * 20}" cy="${10 + (i / 5 | 0) * 20}" r="${i === 13 ? 8 : 4}" fill="${i === 13 ? h : k}"/>`).join(''),
-  (k, h) => `<path d="M0 0A50 50 0 0 1 0 100Z" fill="${k}"/><path d="M100 0A50 50 0 0 0 100 100Z" fill="${h}"/>`,
-  (k, h) => [0, 1, 2, 3, 4, 5].map(i => `<rect x="${i * 17}" width="${2 + i * 2.2}" height="100" fill="${i === 5 ? h : k}"/>`).join(''),
-  (k, h) => `<circle cx="50" cy="50" r="38" fill="none" stroke="${k}" stroke-width="8"/><path d="M50 12A38 38 0 0 1 50 88Z" fill="${k}"/><circle cx="50" cy="50" r="13" fill="${h}"/>`,
-  (k, h) => `<path d="M0 100V60L100 0V40Z" fill="${k}"/><path d="M40 100L100 64V100Z" fill="${h}"/>`];
+/* Approved silhouettes on a 100-unit square, nose up. Classes: s = shape, h = the part that carries the orange,
+   k = cut-out in the tile color, l = line. sym() mirrors a right-hand outline about the centerline.
+   turn: 1 lets the tile rotate the shape to a new heading; 0 keeps it upright. */
+const sym = p => { const r = p.split(' ').map(q => q.split(',').map(Number)); return 'M' + [...r, ...r.slice().reverse().map(([x, y]) => [100 - x, y])].map(q => q.join(' ')).join('L') + 'Z'; };
+const ln = (c, d) => `<path class="${c}" d="${d}"/>`, poly = (c, p) => ln(c, sym(p)), ring = (c, x, y, r) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const SHAPES = [
+  /* Flying wing */
+  { turn: 1, g: poly('h', '50,30 94,58.4 88,62.3 70,50.7 59,57.8 54.5,54.9 50,57.8') },
+  /* Faceted strike aircraft */
+  { turn: 1, g: poly('h', '50,8 59,34 87,79 80,83 62,69 57,73 67,90 59,90 50,77') },
+  /* Low-observable fighter */
+  { turn: 1, g: poly('h', '50,5 53,15 55,28 60,34 61,39 88,62 88,69 66,73 65,76 79,87 79,92 65,92 59,85 55,88 50,85') },
+  /* Unmanned strike aircraft */
+  { turn: 1, g: poly('h', '50,14 71,43 96,58 92,64 71,60 50,82') },
+  /* Quadcopter sUAS */
+  { turn: 1, g: ln('l w', 'M25 25L75 75M75 25L25 75') + [[25, 25], [75, 25], [25, 75], [75, 75]].map(([x, y]) => `<circle class="l" style="stroke-width:3.2" cx="${x}" cy="${y}" r="17"/>` + ring('s', x, y, 3.4)).join('') + ln('s', 'M44 33H56L62 42V60L56 68H44L38 60V42Z') + ln('h', 'M44 33H56L62 42V46H38V42Z') },
+  /* Tube-launched sUAS */
+  { turn: 1, g: poly('h', '50,4 53,7 54.5,13 54.5,31 95,35 95,41 54.5,43 54.5,69 80,72 80,77 54.5,79 53.5,88 51.6,89 51.6,92 65,92 65,95 50,95') },
+  /* Hypersonic glide vehicle */
+  { turn: 1, g: ['M8 90Q22 26 50 5Q78 26 92 90', 'M24 92Q33 44 50 24Q67 44 76 92'].map(d => ln('l', d).replace('<path', '<path style="stroke-width:3.2"')).join('') + poly('h', '50,38 54,54 65,88 58,85 54,90 50,87') },
+  /* Standoff missile */
+  { turn: 1, g: poly('h', '50,-6 52.4,2 54,14 54,42 67,57 67,61 54,61 54,83 66,94 66,99 54,99 53,104 50,104') },
+  /* Night vision */
+  { turn: 0, g: ln('s', 'M43 22H57V32L73 36L91 53L83 57L68 45H32L17 57L9 53L27 36L43 32Z') + [[11, 62], [37, 55], [63, 55], [89, 62]].map(([x, y]) => ring('s', x, y, 13.5) + ring('k', x, y, 8.8) + ring('h', x, y, 4.8)).join('') },
+  /* Orbital asset */
+  { turn: 0, g: '<g transform="matrix(1 -.3 0 1 0 0)">' + [0, 1, 2, 3, 4, 5].map(i => [0, 1].map(c => ln('s', `M${38 + c * 15.4} ${12 + i * 10.6}h14v9.2h-14Z`)).join('')).join('') + '</g>' + ln('s', 'M50 58H55V74H50Z') + ln('h', 'M4 78L58 64L98 77L44 92Z') + ln('h', 'M4 80.5L44 94.5L98 79.5V83.5L44 98.5L4 84.5Z') }
+];
 function shuffle(list, r) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let drawn = '';
 function draw() {
@@ -97,12 +117,12 @@ function draw() {
   /* Step through the plans in order, so two days in a row never share one. */
   const r = rng(day), set = small ? PHONE : PLANS, plan = set[day * 3 % set.length];
   $('main').style.gridTemplateAreas = plan.map(q => `"${q.split('').join(' ')}"`).join(' ');
-  const motifs = shuffle(MOTIFS, r), pairs = shuffle(PAIRS, r), hot = Math.floor(r() * 5);
+  const shapes = shuffle(SHAPES, r), hot = Math.floor(r() * 5);
   document.querySelectorAll('.tile').forEach((t, i) => {
     t.style.gridArea = 'acdeghij'[i];
-    const [bg, ink] = pairs[i % pairs.length], k = `var(${ink})`;
-    t.style.background = `var(${bg})`;
-    t.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><g transform="rotate(${90 * Math.floor(r() * 4)} 50 50)">${motifs[i](k, i === hot ? 'var(--signal)' : k)}</g></svg>`;
+    const { g, turn } = shapes[i], a = turn ? [0, 0, 45, -45, 90][Math.floor(r() * 5)] : 0;
+    t.style.setProperty('--h', i === hot ? 'var(--signal)' : 'var(--k)');
+    t.innerHTML = `<svg viewBox="0 0 100 100"><g transform="translate(50 50) rotate(${a}) scale(.7) translate(-50 -50)">${g}</g></svg>`;
   });
 }
 

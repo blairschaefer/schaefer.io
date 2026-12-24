@@ -37,7 +37,7 @@ h1 { font-size:calc(var(--cell) * .36); line-height:.95; }
 .links a { background:var(--color-card-bg); padding:0 calc(var(--cell) * .12); font-size:calc(var(--cell) * .104); }
 .links svg { width:18px; height:18px; }
 .links a:focus-visible { outline-offset:-4px; }
-/* Low observable: shapes sit close to the tile color, and one a day carries the orange. */
+/* Low observable: shapes sit close to the tile color, and two a day carry the orange. */
 .tile { --k:color-mix(in srgb, var(--color-card-bg), var(--alum) 42%); }
 .tile .s { fill:var(--k); } .tile .h { fill:var(--h); } .tile .k { fill:var(--color-card-bg); }
 .tile .l { fill:none; stroke:var(--k); stroke-width:2; } .tile .l.w { stroke-width:4; }
@@ -88,12 +88,10 @@ const PHONE = [['acde', 'nnnn', 'fppg', 'bbbb', 'llll'], ['nnnn', 'acfd', 'bbbb'
 const sym = p => { const r = p.split(' ').map(q => q.split(',').map(Number)); return 'M' + [...r, ...r.slice().reverse().map(([x, y]) => [100 - x, y])].map(q => q.join(' ')).join('L') + 'Z'; };
 const ln = (c, d) => `<path class="${c}" d="${d}"/>`, poly = (c, p) => ln(c, sym(p)), ring = (c, x, y, r) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
 const SHAPES = [
-  /* Flying wing */
-  { turn: 1, g: poly('h', '50,30 94,58.4 88,62.3 70,50.7 59,57.8 54.5,54.9 50,57.8') },
+  /* Flying wing: kept upright, since it reads as a handgun at an angle */
+  { turn: 0, g: poly('h', '50,30 94,58.4 88,62.3 70,50.7 59,57.8 54.5,54.9 50,57.8') },
   /* Faceted strike aircraft */
   { turn: 1, g: poly('h', '50,8 59,34 87,79 80,83 62,69 57,73 67,90 59,90 50,77') },
-  /* Low-observable fighter */
-  { turn: 1, g: poly('h', '50,5 53,15 55,28 60,34 61,39 88,62 88,69 66,73 65,76 79,87 79,92 65,92 59,85 55,88 50,85') },
   /* Unmanned strike aircraft */
   { turn: 1, g: poly('h', '50,14 71,43 96,58 92,64 71,60 50,82') },
   /* Quadcopter sUAS */
@@ -109,7 +107,9 @@ const SHAPES = [
   /* Orbital asset */
   { turn: 0, g: '<g transform="matrix(1 -.3 0 1 0 0)">' + [0, 1, 2, 3, 4, 5].map(i => [0, 1].map(c => ln('s', `M${38 + c * 15.4} ${12 + i * 10.6}h14v9.2h-14Z`)).join('')).join('') + '</g>' + ln('s', 'M50 58H55V74H50Z') + ln('h', 'M4 78L58 64L98 77L44 92Z') + ln('h', 'M4 80.5L44 94.5L98 79.5V83.5L44 98.5L4 84.5Z') },
   /* AI processor */
-  { turn: 0, g: [28, 41, 54, 67].map(p => ln('s', `M${p} 5h5v90h-5ZM5 ${p}h90v5h-90Z`)).join('') + ln('s', 'M18 18H76L82 24V82H18Z') + ln('k', 'M27 27H73V73H27Z') + ln('l', 'M50 50L36 36M50 50L64 36M50 50L36 64M50 50L64 64').replace('<path', '<path style="stroke-width:3.4"') + [[36, 36], [64, 36], [36, 64], [64, 64]].map(([x, y]) => ring('s', x, y, 5)).join('') + ring('h', 50, 50, 8) }
+  { turn: 0, g: [28, 41, 54, 67].map(p => ln('s', `M${p} 5h5v90h-5ZM5 ${p}h90v5h-90Z`)).join('') + ln('s', 'M18 18H76L82 24V82H18Z') + ln('k', 'M27 27H73V73H27Z') + ln('l', 'M50 50L36 36M50 50L64 36M50 50L36 64M50 50L64 64').replace('<path', '<path style="stroke-width:3.4"') + [[36, 36], [64, 36], [36, 64], [64, 64]].map(([x, y]) => ring('s', x, y, 5)).join('') + ring('h', 50, 50, 8) },
+  /* Nuclear warhead */
+  { turn: 0, g: ln('s', 'M46 5Q50 -5 54 5L75 91Q50 99 25 91Z') + ring('k', 50, 67, 15.6) + ln('h', 'M54.6 67.0L63.5 67.0A13.5 13.5 0 0 1 56.8 78.7L52.3 71.0A4.6 4.6 0 0 0 54.6 67.0ZM47.7 71.0L43.2 78.7A13.5 13.5 0 0 1 36.5 67.0L45.4 67.0A4.6 4.6 0 0 0 47.7 71.0ZM47.7 63.0L43.2 55.3A13.5 13.5 0 0 1 56.8 55.3L52.3 63.0A4.6 4.6 0 0 0 47.7 63.0Z') + ring('h', 50, 67, 2.9) }
 ];
 function shuffle(list, r) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let drawn = '';
@@ -119,11 +119,12 @@ function draw() {
   /* Step through the plans in order, so two days in a row never share one. */
   const r = rng(day), set = small ? PHONE : PLANS, plan = set[day * 3 % set.length];
   $('main').style.gridTemplateAreas = plan.map(q => `"${q.split('').join(' ')}"`).join(' ');
-  const shapes = shuffle(SHAPES, r), hot = Math.floor(r() * 5);
+  /* hot: the two orange tiles, picked from the five that phones also show */
+  const shapes = shuffle(SHAPES, r), hot = shuffle([0, 1, 2, 3, 4], r).slice(0, 2);
   document.querySelectorAll('.tile').forEach((t, i) => {
     t.style.gridArea = 'acdeghij'[i];
     const { g, turn } = shapes[i], a = turn ? [0, 0, 45, -45, 90][Math.floor(r() * 5)] : 0;
-    t.style.setProperty('--h', i === hot ? 'var(--signal)' : 'var(--k)');
+    t.style.setProperty('--h', hot.includes(i) ? 'var(--signal)' : 'var(--k)');
     t.innerHTML = `<svg viewBox="0 0 100 100"><g transform="translate(50 50) rotate(${a}) scale(.7) translate(-50 -50)">${g}</g></svg>`;
   });
 }

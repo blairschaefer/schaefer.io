@@ -21,30 +21,38 @@ a { color:var(--color-link); text-decoration:none; }
 .links a:hover, .links a:focus-visible { background:var(--color-link-bg-hover); color:var(--color-link-hover); }
 a:focus-visible { outline:2px solid var(--color-link); outline-offset:3px; }
 .footnote { font:13px/1.5 'IBM Plex Mono',ui-monospace,monospace; color:var(--color-muted); }
-body { min-height:100svh; display:flex; flex-direction:column; background:var(--color-card-bg); }
-main { flex:1; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(150px,1fr)); gap:2px; background:var(--alum); border-bottom:2px solid var(--alum); }
+/* The mosaic is a centered panel of square cells, --cell wide. Every size below follows from it. */
+body { --cell:clamp(140px,11.5vw,208px); min-height:100svh; display:grid; place-content:center; padding:24px 20px; background:var(--color-page-bg); }
+.sheet { border:2px solid var(--alum); background:var(--alum); }
+main { display:grid; grid-template-columns:repeat(6,var(--cell)); grid-auto-rows:var(--cell); gap:2px; }
 main > * { background:var(--color-card-bg); position:relative; overflow:hidden; }
-.name { grid-area:n; padding:clamp(20px,2.4vw,40px); display:flex; align-items:flex-end; }
-h1 { font-size:clamp(46px,8.3vw,220px); line-height:.9; }
-.face { grid-area:f; background:var(--color-page-bg); }
-.face img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 35%; }
-.bio { grid-area:b; padding:clamp(20px,2vw,32px); display:flex; align-items:center; font-size:clamp(18px,1.6vw,38px); line-height:1.4; } .bio span { text-wrap:balance; }
-.place { grid-area:p; padding:20px; display:flex; align-items:flex-end; font-size:clamp(17px,1.35vw,28px); font-weight:500; line-height:1.25; }
-.links { grid-area:l; display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--alum); }
-.links a { background:var(--color-card-bg); flex-direction:column; align-items:flex-start; justify-content:space-between; padding:20px; }
-.links span { font-size:clamp(17px,1.35vw,28px); }
-.links svg { width:clamp(28px,2.2vw,48px); height:auto; }
-.links a:focus-visible { outline-offset:-6px; }
+.name { grid-area:n; padding:0 calc(var(--cell) * .16); display:flex; align-items:center; }
+h1 { font-size:calc(var(--cell) * .36); line-height:.95; }
+.face { grid-area:f; }
+.face img { display:block; width:100%; height:100%; object-fit:cover; }
+.bio { grid-area:b; padding:0 calc(var(--cell) * .16); display:flex; align-items:center; font-size:calc(var(--cell) * .112); line-height:1.5; }
+.bio span { text-wrap:balance; }
+.place { grid-area:p; padding:calc(var(--cell) * .12); display:flex; align-items:flex-end; font-size:calc(var(--cell) * .104); font-weight:500; line-height:1.3; }
+.links { grid-area:l; display:grid; gap:2px; background:var(--alum); }
+.links a { background:var(--color-card-bg); padding:0 calc(var(--cell) * .12); font-size:calc(var(--cell) * .104); }
+.links svg { width:18px; height:18px; }
+.links a:focus-visible { outline-offset:-4px; }
 .tile svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
-.footnote { padding:14px max(20px,2vw); }
-@media (max-width:800px) {
-  main { grid-template-rows:none; grid-auto-rows:minmax(24.5vw,auto); grid-template-columns:repeat(4,minmax(0,1fr)); }
-  h1 { font-size:clamp(40px,13vw,104px); } .name { min-height:42vw; }
-  .tile:last-child { display:none; } .links a { min-height:104px; }
+.footnote { width:0; min-width:100%; margin-top:2px; padding:12px calc(var(--cell) * .16); background:var(--color-card-bg); }
+@media (max-width:920px) {
+  body { --cell:clamp(66px,calc((100vw - 50px) / 4),110px); }
+  main { grid-template-columns:repeat(4,var(--cell)); grid-auto-rows:minmax(var(--cell),auto); }
+  .sheet { width:calc(var(--cell) * 4 + 10px); }
+  .name, .bio, .footnote { padding-inline:18px; } .bio { padding-block:18px; }
+  h1 { font-size:calc(var(--cell) * .47); padding-block:18px; }
+  .bio { font-size:16px; } .place, .links a { font-size:15px; } .place { padding:12px 16px; }
+  .links { grid-template-columns:repeat(3,1fr); } .links a { justify-content:center; padding:0 6px; gap:8px; }
+  .extra { display:none; }
 }
 </style>
 </head>
 <body>
+<div class="sheet">
 <main>
 <div class="name"><h1>Blair<br>Schaefer</h1></div>
 <div class="face"><img src="avatar.jpg" alt="Portrait of Blair Schaefer"></div>
@@ -55,21 +63,21 @@ h1 { font-size:clamp(46px,8.3vw,220px); line-height:.9; }
   <a href="https://github.com/blairschaefer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg><span>GitHub</span></a>
   <a href="https://x.com/blairschaefer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
 </nav>
-<div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div>
+<div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile extra" aria-hidden="true"></div><div class="tile extra" aria-hidden="true"></div><div class="tile extra" aria-hidden="true"></div>
 </main>
 <p class="footnote">This page repaints itself daily and was created with Opus 5.6, through a custom-developed workflow powered by the Claude API.</p>
+</div>
 <script>
 /* Everything drawn here is seeded by the UTC date: same day, same page; new day, new page. */
 function rng(day) { let a = Math.imul(day, 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 let day = Math.floor(Date.now() / 86400000);
 const $ = s => document.querySelector(s);
-/* Each day: one of eight arrangements, and five freshly drawn tiles. */
+/* Each day: one of eight arrangements, and freshly drawn tiles.
+   n name, f face, b bio, p place, l links; every other letter is a patterned tile. */
 const PLANS = [
-  ['nnnnff', 'nnnnff', 'apbbbc', 'delllg'], ['ffnnnn', 'ffnnnn', 'cbbbpa', 'glllde'],
-  ['acnnnn', 'pdnnnn', 'ffbbbe', 'fflllg'], ['bbbpac', 'llldeg', 'nnnnff', 'nnnnff'],
-  ['nnnnac', 'nnnndp', 'bbbeff', 'lllgff'], ['ffacpd', 'ffbbbb', 'nnnnll', 'nnnneg'],
-  ['caffbb', 'pdffbb', 'nnnnll', 'nnnneg'], ['acpbbb', 'deglll', 'ffnnnn', 'ffnnnn']];
-const PHONE = [['nnnn', 'ffac', 'ffde', 'pppp', 'bbbb', 'llll'], ['nnnn', 'acff', 'deff', 'pppp', 'bbbb', 'llll'], ['ffac', 'ffde', 'nnnn', 'pppp', 'bbbb', 'llll'], ['acde', 'nnnn', 'ffpp', 'ffbb', 'llll']];
+  ['nnnnfa', 'cbbbdp', 'elghij'], ['afnnnn', 'pbbbcd', 'eghlij'], ['acdpeg', 'nnnnfh', 'lbbbij'], ['acfdeg', 'hnnnnl', 'ibbbpj'],
+  ['acdefg', 'bbbplh', 'ijnnnn'], ['fnnnna', 'clbbbd', 'eghpij'], ['acdegp', 'hnnnnf', 'bbblij'], ['pacdfe', 'lbbbgh', 'nnnnij']];
+const PHONE = [['acde', 'nnnn', 'fppg', 'bbbb', 'llll'], ['nnnn', 'acfd', 'bbbb', 'ppeg', 'llll'], ['fppa', 'nnnn', 'bbbb', 'cdeg', 'llll'], ['acdf', 'nnnn', 'bbbb', 'gppe', 'llll']];
 const PAIRS = [['--navy', '--alum'], ['--blue', '--paper'], ['--alum', '--navy'], ['--paper', '--blue'], ['--mist', '--navy'], ['--gray', '--mist']];
 /* Motifs on a 100-unit square; k is the main ink, h the ink that can carry the signal. */
 const MOTIFS = [
@@ -84,15 +92,15 @@ const MOTIFS = [
 function shuffle(list, r) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let drawn = '';
 function draw() {
-  const small = matchMedia('(max-width:800px)').matches, key = day + '/' + small;
+  const small = matchMedia('(max-width:920px)').matches, key = day + '/' + small;
   if (key === drawn) return; drawn = key;
   /* Step through the plans in order, so two days in a row never share one. */
   const r = rng(day), set = small ? PHONE : PLANS, plan = set[day * 3 % set.length];
   $('main').style.gridTemplateAreas = plan.map(q => `"${q.split('').join(' ')}"`).join(' ');
-  const motifs = shuffle(MOTIFS, r), pairs = shuffle(PAIRS, r), hot = Math.floor(r() * 4);
+  const motifs = shuffle(MOTIFS, r), pairs = shuffle(PAIRS, r), hot = Math.floor(r() * 5);
   document.querySelectorAll('.tile').forEach((t, i) => {
-    t.style.gridArea = 'acdeg'[i];
-    const [bg, ink] = pairs[i], k = `var(${ink})`;
+    t.style.gridArea = 'acdeghij'[i];
+    const [bg, ink] = pairs[i % pairs.length], k = `var(${ink})`;
     t.style.background = `var(${bg})`;
     t.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><g transform="rotate(${90 * Math.floor(r() * 4)} 50 50)">${motifs[i](k, i === hot ? 'var(--signal)' : k)}</g></svg>`;
   });

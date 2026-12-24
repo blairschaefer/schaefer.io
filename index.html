@@ -107,7 +107,9 @@ const SHAPES = [
   /* Night vision */
   { turn: 0, g: ln('s', 'M43 22H57V32L73 36L91 53L83 57L68 45H32L17 57L9 53L27 36L43 32Z') + [[11, 62], [37, 55], [63, 55], [89, 62]].map(([x, y]) => ring('s', x, y, 13.5) + ring('k', x, y, 8.8) + ring('h', x, y, 4.8)).join('') },
   /* Orbital asset */
-  { turn: 0, g: '<g transform="matrix(1 -.3 0 1 0 0)">' + [0, 1, 2, 3, 4, 5].map(i => [0, 1].map(c => ln('s', `M${38 + c * 15.4} ${12 + i * 10.6}h14v9.2h-14Z`)).join('')).join('') + '</g>' + ln('s', 'M50 58H55V74H50Z') + ln('h', 'M4 78L58 64L98 77L44 92Z') + ln('h', 'M4 80.5L44 94.5L98 79.5V83.5L44 98.5L4 84.5Z') }
+  { turn: 0, g: '<g transform="matrix(1 -.3 0 1 0 0)">' + [0, 1, 2, 3, 4, 5].map(i => [0, 1].map(c => ln('s', `M${38 + c * 15.4} ${12 + i * 10.6}h14v9.2h-14Z`)).join('')).join('') + '</g>' + ln('s', 'M50 58H55V74H50Z') + ln('h', 'M4 78L58 64L98 77L44 92Z') + ln('h', 'M4 80.5L44 94.5L98 79.5V83.5L44 98.5L4 84.5Z') },
+  /* AI processor */
+  { turn: 0, g: [28, 41, 54, 67].map(p => ln('s', `M${p} 5h5v90h-5ZM5 ${p}h90v5h-90Z`)).join('') + ln('s', 'M18 18H76L82 24V82H18Z') + ln('k', 'M27 27H73V73H27Z') + ln('l', 'M50 50L36 36M50 50L64 36M50 50L36 64M50 50L64 64').replace('<path', '<path style="stroke-width:3.4"') + [[36, 36], [64, 36], [36, 64], [64, 64]].map(([x, y]) => ring('s', x, y, 5)).join('') + ring('h', 50, 50, 8) }
 ];
 function shuffle(list, r) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let drawn = '';

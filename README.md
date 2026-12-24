@@ -4,7 +4,7 @@ Personal site, deployed via Cloudflare Pages from this repo.
 
 The site rotates its color palette and typography automatically once a day. A GitHub Actions workflow asks Claude to pick from a curated set of options (defined in `theme.json`) and writes the result to `theme.css`. The HTML file is never touched by automation.
 
-The page look is called Mosaic: a compact, centered grid of square cells holding the name, portrait, bio, location and links beside minimalist military silhouettes (stealth aircraft, drones, a missile, a satellite and others). A script at the bottom of `index.html` arranges the grid and picks the silhouettes in the browser, seeded by the UTC date. It steps through eight arrangements on desktop (`PLANS`) and four on phones (`PHONE`), and it keeps changing on days when the theme rotation skips itself.
+The page look is called Mosaic: a compact, centered grid of square cells holding the name, portrait, bio, location and links beside minimalist military silhouettes (stealth aircraft, drones, a missile, a satellite, an AI processor and others). A script at the bottom of `index.html` arranges the grid and picks the silhouettes in the browser, seeded by the UTC date. It steps through eight arrangements on desktop (`PLANS`) and four on phones (`PHONE`), and it keeps changing on days when the theme rotation skips itself.
 
 The design follows the University of Florida brand guidelines:
 

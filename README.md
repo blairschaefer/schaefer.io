@@ -2,18 +2,20 @@
 
 Personal site, deployed via Cloudflare Pages from this repo.
 
-The site rotates its color palette and typography automatically once a day. A GitHub Actions workflow asks Claude to pick from a curated set of options (defined in `theme.json`) and writes the result to `theme.css`. The HTML/structure is never touched by automation.
+The site rotates its color palette and typography automatically once a day. A GitHub Actions workflow asks Claude to pick from a curated set of options (defined in `theme.json`) and writes the result to `theme.css`. The HTML file is never touched by automation.
+
+The page look is called Mosaic: a full-screen grid holding the name, portrait, bio, location and links beside geometric tiles. A script at the bottom of `index.html` arranges the grid and draws the tiles in the browser, seeded by the UTC date. It steps through eight arrangements on desktop (`PLANS`) and four on phones (`PHONE`), and it keeps changing on days when the theme rotation skips itself.
 
 The design follows the University of Florida brand guidelines:
 
 - **Type** ([brandcenter.ufl.edu/typography](https://brandcenter.ufl.edu/typography/)): the name is set in Anybody, the footnote in IBM Plex Mono, and body text rotates among the UF core faces listed in `theme.json`.
-- **Color**: the palettes in `theme.json` follow the DNSP Alternate design language used by UF's Division of National Security Programs and its ARNS Laboratory, balanced between light and navy: Off White, a light Fin Aluminum tint and Fin Aluminum pages; an Off White page with a Deep Navy card; and Deep Navy and UF Dark Blue pages. Fin Aluminum draws the lines, with no shadows or gradients. UF Orange appears once on the page as a signal; a small script at the bottom of `index.html` moves it each day between the location label, the short rule, the top hairline and the portrait ring. UF Blue is reserved for logos.
+- **Color**: the palettes in `theme.json` follow the DNSP Alternate design language used by UF's Division of National Security Programs and its ARNS Laboratory, balanced between light and navy: Off White, a light Fin Aluminum tint and Fin Aluminum pages; an Off White page with a Deep Navy card; and Deep Navy and UF Dark Blue pages. Fin Aluminum draws the lines, with no shadows or gradients. UF Orange appears once on the page as a signal, inside one of the patterned tiles, which changes from day to day. UF Blue is reserved for logos.
 
 ## Files
 
 | File | Purpose | Touched by automation? |
 |---|---|---|
-| `index.html` | Site structure & layout | No |
+| `index.html` | Site structure, daily grid arrangements & tile patterns | No |
 | `avatar.jpg` | Profile image | No |
 | `theme.css` | Active colors & fonts (CSS variables) | **Yes** — overwritten daily |
 | `theme.json` | Curated palettes & font pairings (the variation space) | No |

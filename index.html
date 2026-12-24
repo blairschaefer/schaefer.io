@@ -1,305 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>schaefer.io</title>
-    <meta name="description" content="Blair Schaefer. Twenty years serving in the U.S. Air Force. Now part of the Division of National Security Programs at the University of Florida.">
-    <link rel="stylesheet" href="theme.css">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-    <!-- Fixed UF core faces (brandcenter.ufl.edu/typography): the name, plus
-         IBM Plex Mono for the AI footnote. Not part of the daily font rotation. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wght@800&family=IBM+Plex+Mono:wght@400&display=swap">
-    <style>
-        /* DNSP Alternate accents. Fin Aluminum draws every line; UF Orange appears
-           once, as a single signal whose position the script at the bottom of this
-           file moves each day. Sits on top of theme.css, so the daily palette/font
-           rotation is untouched. */
-        :root {
-            --dnsp-aluminum: #8C9BAE;
-            --dnsp-orange: #FA4616;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background: var(--color-page-bg);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            color: var(--color-text);
-        }
-
-        .container {
-            background: var(--color-card-bg);
-            border-radius: 8px;
-            padding: 50px 35px;
-            max-width: 550px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 8px 32px var(--color-card-shadow);
-            border: 1px solid var(--color-card-border);
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .avatar {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            background: var(--color-avatar-bg);
-            margin: 0 auto 25px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            border: 2px solid var(--color-avatar-border);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .avatar:hover {
-            background: var(--color-avatar-bg-hover);
-            border-color: var(--color-avatar-border-hover);
-        }
-
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        h1 {
-            /* The name uses a fixed UF core display face (Anybody, set below),
-               so it stays constant while the body face rotates. */
-            font-family: var(--font-name);
-            font-size: 2.2rem;
-            font-weight: var(--weight-name);
-            margin-bottom: 12px;
-            color: var(--color-heading);
-            letter-spacing: -0.5px;
-        }
-
-        .title {
-            font-size: 1rem;
-            color: var(--color-subtitle);
-            margin-bottom: 25px;
-            font-weight: 400;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .bio {
-            font-size: 0.9rem;
-            line-height: 1.5;
-            color: var(--color-body);
-            margin-bottom: 35px;
-            max-width: 450px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            background: transparent;
-            color: var(--color-link);
-            text-decoration: none;
-            border-radius: 4px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            border: 1px solid var(--color-link-border);
-            font-size: 0.85rem;
-        }
-
-        .link:hover,
-        .link:focus-visible {
-            background: var(--color-link-bg-hover);
-            color: var(--color-link-hover);
-            border-color: var(--color-link-border-hover);
-        }
-
-        .icon {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* IBM Plex Mono: UF's face for AI-related material. */
-        .footnote {
-            margin-top: 28px;
-            font-family: 'IBM Plex Mono', ui-monospace, monospace;
-            font-size: 0.7rem;
-            line-height: 1.55;
-            color: var(--color-muted);
-        }
-
-        .floating-elements {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .floating-element {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: var(--color-floating);
-            border-radius: 1px;
-            animation: float 8s ease-in-out infinite;
-            transition: background 0.6s ease;
-        }
-
-        .floating-element:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; }
-        .floating-element:nth-child(2) { top: 60%; left: 80%; animation-delay: 3s; }
-        .floating-element:nth-child(3) { top: 80%; left: 40%; animation-delay: 6s; }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
-            50% { transform: translateY(-15px) translateX(5px); opacity: 0.6; }
-        }
-
-        @media (max-width: 768px) {
-            .container { padding: 35px 25px; }
-            h1 { font-size: 1.8rem; }
-            .avatar { width: 56px; height: 56px; }
-            .links { flex-direction: column; align-items: center; }
-            .link { width: 100%; max-width: 260px; justify-content: center; }
-        }
-
-        /* ---- DNSP Alternate lines and signal ------------------------------ */
-        :root { --font-name: 'Anybody', 'IBM Plex Sans', system-ui, sans-serif; --weight-name: 800; }
-        .container { position: relative; overflow: hidden; }
-
-        /* Fin Aluminum hairline across the top of the card */
-        .container::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2px;
-            background: var(--dnsp-aluminum);
-        }
-
-        /* Thin aluminum ring around the portrait, offset from the photo */
-        .avatar,
-        .avatar:hover {
-            border-color: var(--color-card-bg);
-            box-shadow: 0 0 0 2px var(--dnsp-aluminum);
-        }
-
-        /* Short aluminum rule between location and bio */
-        .rule {
-            display: block;
-            width: 28px;
-            height: 2px;
-            background: var(--dnsp-aluminum);
-            margin: -8px auto 22px;
-        }
-
-        .floating-element { background: var(--dnsp-aluminum); }
-
-        /* The one UF Orange signal. Only one of these applies on any day. */
-        .title::before {
-            content: '';
-            display: none;
-            width: 10px;
-            height: 10px;
-            margin-right: 10px;
-            vertical-align: 1px;
-            background: var(--dnsp-orange);
-        }
-        [data-signal="location"] .title::before { display: inline-block; }
-        [data-signal="rule"] .rule { background: var(--dnsp-orange); }
-        [data-signal="stripe"] .container::before {
-            background: linear-gradient(90deg,
-                var(--dnsp-orange) 0 72px, var(--dnsp-aluminum) 72px 100%);
-        }
-        [data-signal="portrait"] .avatar,
-        [data-signal="portrait"] .avatar:hover {
-            box-shadow: 0 0 0 2px var(--dnsp-orange);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>schaefer.io</title>
+<meta name="description" content="Blair Schaefer. Twenty years serving in the U.S. Air Force. Now part of the Division of National Security Programs at the University of Florida.">
+<link rel="stylesheet" href="theme.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,800&family=IBM+Plex+Mono&display=swap">
+<style>
+/* Colors and body font come from theme.css, rewritten daily by scripts/update_theme.py.
+   Text always sits on --color-card-bg; art sits on --color-page-bg. */
+:root { --navy:#0A1A2F; --blue:#002657; --alum:#8C9BAE; --gray:#343741; --paper:#F0EDE8; --mist:#D7D8DA; --signal:#FA4616; }
+* { box-sizing:border-box; margin:0; min-width:0; }
+body { background:var(--color-card-bg); color:var(--color-body); font:18px/1.5 var(--font-body); overflow-x:clip; }
+h1 { font:800 60px/.95 'Anybody','IBM Plex Sans',system-ui,sans-serif; font-stretch:125%; color:var(--color-heading); letter-spacing:-.02em; }
+a { color:var(--color-link); text-decoration:none; }
+.links a { display:inline-flex; align-items:center; gap:10px; min-height:44px; }
+.links svg { width:20px; height:20px; flex:none; }
+.links a:hover, .links a:focus-visible { background:var(--color-link-bg-hover); color:var(--color-link-hover); }
+a:focus-visible { outline:2px solid var(--color-link); outline-offset:3px; }
+.footnote { font:13px/1.5 'IBM Plex Mono',ui-monospace,monospace; color:var(--color-muted); }
+body { min-height:100svh; display:flex; flex-direction:column; background:var(--color-card-bg); }
+main { flex:1; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(150px,1fr)); gap:2px; background:var(--alum); border-bottom:2px solid var(--alum); }
+main > * { background:var(--color-card-bg); position:relative; overflow:hidden; }
+.name { grid-area:n; padding:clamp(20px,2.4vw,40px); display:flex; align-items:flex-end; }
+h1 { font-size:clamp(46px,8.3vw,220px); line-height:.9; }
+.face { grid-area:f; background:var(--color-page-bg); }
+.face img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 35%; }
+.bio { grid-area:b; padding:clamp(20px,2vw,32px); display:flex; align-items:center; font-size:clamp(18px,1.6vw,38px); line-height:1.4; } .bio span { text-wrap:balance; }
+.place { grid-area:p; padding:20px; display:flex; align-items:flex-end; font-size:clamp(17px,1.35vw,28px); font-weight:500; line-height:1.25; }
+.links { grid-area:l; display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--alum); }
+.links a { background:var(--color-card-bg); flex-direction:column; align-items:flex-start; justify-content:space-between; padding:20px; }
+.links span { font-size:clamp(17px,1.35vw,28px); }
+.links svg { width:clamp(28px,2.2vw,48px); height:auto; }
+.links a:focus-visible { outline-offset:-6px; }
+.tile svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.footnote { padding:14px max(20px,2vw); }
+@media (max-width:800px) {
+  main { grid-template-rows:none; grid-auto-rows:minmax(24.5vw,auto); grid-template-columns:repeat(4,minmax(0,1fr)); }
+  h1 { font-size:clamp(40px,13vw,104px); } .name { min-height:42vw; }
+  .tile:last-child { display:none; } .links a { min-height:104px; }
+}
+</style>
 </head>
 <body>
-    <div class="floating-elements" aria-hidden="true">
-        <div class="floating-element"></div>
-        <div class="floating-element"></div>
-        <div class="floating-element"></div>
-    </div>
+<main>
+<div class="name"><h1>Blair<br>Schaefer</h1></div>
+<div class="face"><img src="avatar.jpg" alt="Portrait of Blair Schaefer"></div>
+<p class="place">Gainesville,<br>Florida</p>
+<p class="bio"><span>Twenty years serving in the U.S. Air Force. Now part of the Division of National Security Programs at the University of Florida.</span></p>
+<nav class="links" aria-label="Contact">
+  <a href="mailto:blair@schaefer.io"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Email</span></a>
+  <a href="https://github.com/blairschaefer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg><span>GitHub</span></a>
+  <a href="https://x.com/blairschaefer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
+</nav>
+<div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div>
+</main>
+<p class="footnote">This page repaints itself daily and was created with Opus 5.6, through a custom-developed workflow powered by the Claude API.</p>
+<script>
+/* Everything drawn here is seeded by the UTC date: same day, same page; new day, new page. */
+function rng(day) { let a = Math.imul(day, 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let day = Math.floor(Date.now() / 86400000);
+const $ = s => document.querySelector(s);
+/* Each day: one of eight arrangements, and five freshly drawn tiles. */
+const PLANS = [
+  ['nnnnff', 'nnnnff', 'apbbbc', 'delllg'], ['ffnnnn', 'ffnnnn', 'cbbbpa', 'glllde'],
+  ['acnnnn', 'pdnnnn', 'ffbbbe', 'fflllg'], ['bbbpac', 'llldeg', 'nnnnff', 'nnnnff'],
+  ['nnnnac', 'nnnndp', 'bbbeff', 'lllgff'], ['ffacpd', 'ffbbbb', 'nnnnll', 'nnnneg'],
+  ['caffbb', 'pdffbb', 'nnnnll', 'nnnneg'], ['acpbbb', 'deglll', 'ffnnnn', 'ffnnnn']];
+const PHONE = [['nnnn', 'ffac', 'ffde', 'pppp', 'bbbb', 'llll'], ['nnnn', 'acff', 'deff', 'pppp', 'bbbb', 'llll'], ['ffac', 'ffde', 'nnnn', 'pppp', 'bbbb', 'llll'], ['acde', 'nnnn', 'ffpp', 'ffbb', 'llll']];
+const PAIRS = [['--navy', '--alum'], ['--blue', '--paper'], ['--alum', '--navy'], ['--paper', '--blue'], ['--mist', '--navy'], ['--gray', '--mist']];
+/* Motifs on a 100-unit square; k is the main ink, h the ink that can carry the signal. */
+const MOTIFS = [
+  (k, h) => [90, 70, 50].map((q, i) => `<circle cx="0" cy="100" r="${q}" fill="none" stroke="${k}" stroke-width="8"/>`).join('') + `<circle cx="0" cy="100" r="32" fill="${h}"/>`,
+  (k, h) => `<path d="M0 100L100 0V100Z" fill="${k}"/><path d="M0 50L50 0H0Z" fill="${h}"/>`,
+  (k, h) => [0, 1, 2, 3, 4].map(i => `<path d="M-10 ${i * 25 + 10}L50 ${i * 25 - 25}L110 ${i * 25 + 10}" fill="none" stroke="${i === 2 ? h : k}" stroke-width="9"/>`).join(''),
+  (k, h) => [...Array(25)].map((_, i) => `<circle cx="${10 + i % 5 * 20}" cy="${10 + (i / 5 | 0) * 20}" r="${i === 13 ? 8 : 4}" fill="${i === 13 ? h : k}"/>`).join(''),
+  (k, h) => `<path d="M0 0A50 50 0 0 1 0 100Z" fill="${k}"/><path d="M100 0A50 50 0 0 0 100 100Z" fill="${h}"/>`,
+  (k, h) => [0, 1, 2, 3, 4, 5].map(i => `<rect x="${i * 17}" width="${2 + i * 2.2}" height="100" fill="${i === 5 ? h : k}"/>`).join(''),
+  (k, h) => `<circle cx="50" cy="50" r="38" fill="none" stroke="${k}" stroke-width="8"/><path d="M50 12A38 38 0 0 1 50 88Z" fill="${k}"/><circle cx="50" cy="50" r="13" fill="${h}"/>`,
+  (k, h) => `<path d="M0 100V60L100 0V40Z" fill="${k}"/><path d="M40 100L100 64V100Z" fill="${h}"/>`];
+function shuffle(list, r) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let drawn = '';
+function draw() {
+  const small = matchMedia('(max-width:800px)').matches, key = day + '/' + small;
+  if (key === drawn) return; drawn = key;
+  /* Step through the plans in order, so two days in a row never share one. */
+  const r = rng(day), set = small ? PHONE : PLANS, plan = set[day * 3 % set.length];
+  $('main').style.gridTemplateAreas = plan.map(q => `"${q.split('').join(' ')}"`).join(' ');
+  const motifs = shuffle(MOTIFS, r), pairs = shuffle(PAIRS, r), hot = Math.floor(r() * 4);
+  document.querySelectorAll('.tile').forEach((t, i) => {
+    t.style.gridArea = 'acdeg'[i];
+    const [bg, ink] = pairs[i], k = `var(${ink})`;
+    t.style.background = `var(${bg})`;
+    t.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><g transform="rotate(${90 * Math.floor(r() * 4)} 50 50)">${motifs[i](k, i === hot ? 'var(--signal)' : k)}</g></svg>`;
+  });
+}
 
-    <main class="container">
-        <div class="avatar">
-            <img src="avatar.jpg" alt="Portrait of Blair Schaefer">
-        </div>
-
-        <h1>Blair Schaefer</h1>
-        <div class="title">Gainesville, Florida</div>
-
-        <span class="rule" aria-hidden="true"></span>
-
-        <p class="bio">
-            Twenty years serving in the U.S. Air Force. Now part of the Division of National Security Programs at the University of Florida.
-        </p>
-
-        <div class="links">
-            <a href="mailto:blair@schaefer.io" class="link" aria-label="Email Blair">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                </svg>
-            </a>
-
-            <a href="https://github.com/blairschaefer" class="link" target="_blank" rel="noopener" aria-label="GitHub">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-            </a>
-
-            <a href="https://x.com/blairschaefer" class="link" target="_blank" rel="noopener" aria-label="X (Twitter)">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-            </a>
-        </div>
-
-        <p class="footnote">This page repaints itself daily and was created using Claude Opus 5.5, through a custom-developed workflow powered by the Claude API.</p>
-    </main>
-
-    <script>
-    /* DNSP Alternate signal. UF Orange appears once on the page; each UTC day
-       (the same calendar as theme.css) it moves to a different element. */
-    (function () {
-        var SIGNALS = ['location', 'rule', 'stripe', 'portrait'];
-        var day = Math.floor(Date.now() / 86400000);
-        document.documentElement.setAttribute('data-signal', SIGNALS[day % SIGNALS.length]);
-        window.dnspSignal = {
-            signals: SIGNALS,
-            set: function (name) { document.documentElement.setAttribute('data-signal', name); }
-        };
-    })();
-    </script>
+const ro = new ResizeObserver(() => draw());
+ro.observe(document.documentElement);
+draw();
+</script>
 </body>
 </html>

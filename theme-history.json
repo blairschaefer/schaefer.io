@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-13",
-    "palette": "slate-cool",
-    "font": "system",
-    "reasoning": "A clean, cool-toned palette paired with system font for a crisp, professional Sunday aesthetic after yesterday's warm, literary combination."
-  },
-  {
     "date": "2026-09-14",
     "palette": "midnight",
     "font": "space-grotesk",
@@ -598,5 +592,11 @@
     "palette": "dnsp-dark-blue",
     "font": "uf-plex",
     "reasoning": "Dark blue follows yesterday's light mist for contrast, fits a winter evening, and pairs cleanly with IBM Plex, the only font not used in the last two days."
+  },
+  {
+    "date": "2026-12-25",
+    "palette": "dnsp-off-white",
+    "font": "uf-atkinson",
+    "reasoning": "A clean, light off-white with highly legible Atkinson gives a calm holiday feel after recent darker palettes, and it avoids recent palette and font repeats."
   }
 ]

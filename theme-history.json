@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-14",
-    "palette": "midnight",
-    "font": "space-grotesk",
-    "reasoning": "After yesterday's light slate-cool palette, shifting to a dark midnight theme paired with geometric space-grotesk creates a modern, focused Monday atmosphere."
-  },
-  {
     "date": "2026-09-15",
     "palette": "rose-quartz",
     "font": "inter",
@@ -598,5 +592,11 @@
     "palette": "dnsp-off-white",
     "font": "uf-atkinson",
     "reasoning": "A clean, light off-white with highly legible Atkinson gives a calm holiday feel after recent darker palettes, and it avoids recent palette and font repeats."
+  },
+  {
+    "date": "2026-12-26",
+    "palette": "dnsp-navy",
+    "font": "uf-source-serif",
+    "reasoning": "Navy flips the mood from yesterday's light off-white, and Source Serif is the only font not used in the last two days, giving a classic, bookish contrast."
   }
 ]

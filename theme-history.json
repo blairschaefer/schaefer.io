@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-15",
-    "palette": "rose-quartz",
-    "font": "inter",
-    "reasoning": "A light, warm palette after yesterday's dark midnight theme, paired with a clean sans-serif for modern elegance."
-  },
-  {
     "date": "2026-09-16",
     "palette": "sage",
     "font": "playfair-source",
@@ -598,5 +592,11 @@
     "palette": "dnsp-navy",
     "font": "uf-source-serif",
     "reasoning": "Navy flips the mood from yesterday's light off-white, and Source Serif is the only font not used in the last two days, giving a classic, bookish contrast."
+  },
+  {
+    "date": "2026-12-27",
+    "palette": "dnsp-mist",
+    "font": "uf-plex",
+    "reasoning": "A light, soft mist palette follows yesterday's dark navy, and IBM Plex is the only font not used in the last two days, giving a clean, calm Sunday look."
   }
 ]

@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-16",
-    "palette": "sage",
-    "font": "playfair-source",
-    "reasoning": "Sage provides a calm, light palette after yesterday's rose-quartz, paired with elegant serif Playfair for a sophisticated, natural aesthetic."
-  },
-  {
     "date": "2026-09-17",
     "palette": "terminal",
     "font": "ibm-plex",
@@ -598,5 +592,11 @@
     "palette": "dnsp-mist",
     "font": "uf-plex",
     "reasoning": "A light, soft mist palette follows yesterday's dark navy, and IBM Plex is the only font not used in the last two days, giving a clean, calm Sunday look."
+  },
+  {
+    "date": "2026-12-28",
+    "palette": "dnsp-dark-blue",
+    "font": "uf-atkinson",
+    "reasoning": "Dark blue follows yesterday's light mist for contrast, and Atkinson is the only font not used in the last two days, with a clean, legible look that suits a dark background."
   }
 ]

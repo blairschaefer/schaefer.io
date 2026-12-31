@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-18",
-    "palette": "warm-paper",
-    "font": "fraunces-inter",
-    "reasoning": "A warm, light palette paired with a serif-sans combo offers a welcoming Friday feeling after yesterday's technical terminal theme."
-  },
-  {
     "date": "2026-09-19",
     "palette": "ink-blue",
     "font": "inter",
@@ -598,5 +592,11 @@
     "palette": "dnsp-off-white",
     "font": "uf-source-serif",
     "reasoning": "A light, paper-like off-white follows the dark-blue day and pairs naturally with Source Serif, while avoiding recent palettes and fonts."
+  },
+  {
+    "date": "2026-12-31",
+    "palette": "dnsp-navy",
+    "font": "uf-plex",
+    "reasoning": "Navy avoids the last three palettes and flips from yesterday's light off-white to a darker mood, while Plex is a fresh font that pairs cleanly with it for a crisp New Year's Eve look."
   }
 ]

@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-19",
-    "palette": "ink-blue",
-    "font": "inter",
-    "reasoning": "A calm, medium-dark palette paired with a clean sans-serif to balance recent warm and technical themes while avoiding last 5 days' palettes and last 2 days' fonts."
-  },
-  {
     "date": "2026-09-20",
     "palette": "charcoal",
     "font": "space-grotesk",
@@ -598,5 +592,11 @@
     "palette": "dnsp-navy",
     "font": "uf-plex",
     "reasoning": "Navy avoids the last three palettes and flips from yesterday's light off-white to a darker mood, while Plex is a fresh font that pairs cleanly with it for a crisp New Year's Eve look."
+  },
+  {
+    "date": "2027-01-01",
+    "palette": "dnsp-mist",
+    "font": "uf-atkinson",
+    "reasoning": "A light, airy mist palette follows yesterday's dark navy for a fresh New Year's Day, and Atkinson is the only font not used in the last two days."
   }
 ]

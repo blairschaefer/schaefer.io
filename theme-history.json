@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-20",
-    "palette": "charcoal",
-    "font": "space-grotesk",
-    "reasoning": "A dark, modern palette with geometric sans-serif font for Sunday evening, contrasting yesterday's lighter ink-blue while avoiding recent selections."
-  },
-  {
     "date": "2026-09-21",
     "palette": "rose-quartz",
     "font": "playfair-source",
@@ -598,5 +592,11 @@
     "palette": "dnsp-mist",
     "font": "uf-atkinson",
     "reasoning": "A light, airy mist palette follows yesterday's dark navy for a fresh New Year's Day, and Atkinson is the only font not used in the last two days."
+  },
+  {
+    "date": "2027-01-02",
+    "palette": "dnsp-steel",
+    "font": "uf-source-serif",
+    "reasoning": "Steel is a fresh mid-tone after yesterday's light mist, and Source Serif is the only font not used in the last two days."
   }
 ]
